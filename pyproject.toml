@@ -1,0 +1,16 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="kernelcraft"
+version="1.0.0"
+requires-python=">=3.10"
+dependencies=["torch>=2.5","numpy","scipy","psutil"]
+[project.scripts]
+kernelcraft="kernelcraft.cli:main"
+[tool.pytest.ini_options]
+pythonpath=["src"]
+
+
+[tool.ruff.lint]
+select=['E4','E7','E9','F','I','B']

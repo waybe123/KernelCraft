@@ -1,0 +1,4 @@
+# API
+capabilities reports CUDA, BF16, compilation and optional library detection. reference(op,x,y) computes NumPy float64 outputs. execute(op,x,y,native) supports add, mul, gelu, silu, softmax, layer, rms, matmul, bias_gelu, sum and linear_relu. The last uses y[0] as bias and torch._addmm_activation where available. Hardware-level fusion depends on PyTorch. The activation primitive is evaluated for inference only.
+
+validate compares native outputs with NumPy using absolute and relative tolerance 1e-4, .02 or .15 for FP32, FP16 and BF16. measure runs five warmups then 30 synchronized wall-time samples. Effective bandwidth counts logical input and output bytes once and excludes temporary traffic. Throughput uses output elements per second. Memory peaks span the process and CUDA allocator. tune searches bounded row chunk sizes for unary operations. No hardware launch parameters are changed.
